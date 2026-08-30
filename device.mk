@@ -15,6 +15,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota_retrofit.mk)
 
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
+PRODUCT_ENABLE_UFFD_GC := false
 
 # Vendor blobs
 $(call inherit-product, vendor/sony/pdx201/pdx201-vendor.mk)
@@ -59,7 +60,7 @@ PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.3-impl
 
 PRODUCT_PACKAGES += \
-    audio_amplifier.trinket \
+    audio_amplifier.qcom \
     audio.bluetooth.default \
     audio.primary.trinket \
     audio.r_submix.default \
@@ -134,7 +135,7 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery
 
-$(call soong_config_set,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
+$(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
 
 # Camera
 PRODUCT_PACKAGES += \
@@ -162,11 +163,13 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@3.0-impl-qti-display \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.display.mapper@2.0.vendor \
     vendor.qti.hardware.memtrack-service
 
 PRODUCT_PACKAGES += \
     gralloc.qcom \
-    hwcomposer.qcom
+    hwcomposer.qcom \
+    libtinyxml2-v34
 
 PRODUCT_PACKAGES += \
     disable_configstore
@@ -203,6 +206,79 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
+
+# Legacy vendor HAL dependencies
+PRODUCT_PACKAGES += \
+    android.frameworks.displayservice@1.0.vendor:32 \
+    android.frameworks.sensorservice@1.0.vendor \
+    android.frameworks.sensorservice@1.0.vendor:32 \
+    android.hardware.biometrics.fingerprint@2.1.vendor \
+    android.hardware.bluetooth@1.0.vendor \
+    android.hardware.drm@1.0.vendor \
+    android.hardware.drm@1.1.vendor \
+    android.hardware.drm@1.2.vendor \
+    android.hardware.drm@1.3.vendor \
+    android.hardware.gatekeeper@1.0.vendor \
+    android.hardware.gnss@1.0.vendor \
+    android.hardware.gnss@1.1.vendor \
+    android.hardware.gnss@2.0.vendor \
+    android.hardware.gnss@2.1.vendor \
+    android.hardware.gnss.measurement_corrections@1.0.vendor \
+    android.hardware.gnss.measurement_corrections@1.1.vendor \
+    android.hardware.gnss.visibility_control@1.0.vendor \
+    android.hardware.health@2.1.vendor \
+    android.hardware.media.c2@1.0.vendor:32 \
+    android.hardware.media.omx@1.0.vendor:32 \
+    android.hardware.neuralnetworks@1.0.vendor \
+    android.hardware.neuralnetworks@1.1.vendor \
+    android.hardware.neuralnetworks@1.2.vendor \
+    android.hardware.neuralnetworks@1.3.vendor \
+    android.hardware.radio.deprecated@1.0.vendor \
+    android.hardware.secure_element@1.0.vendor \
+    android.hardware.secure_element@1.1.vendor \
+    android.hardware.secure_element@1.2.vendor \
+    android.hardware.keymaster@4.0.vendor \
+    android.hardware.keymaster@4.1.vendor \
+    android.hidl.base@1.0.vendor:32 \
+    android.system.net.netd@1.1.vendor \
+    libavservices_minijail.vendor \
+    libavservices_minijail.vendor:32 \
+    libc2dcolorconvert \
+    libc2dcolorconvert:32 \
+    libcodec2_hidl@1.0.vendor:32 \
+    libcodec2_vndk.vendor:32 \
+    libcrypto-v33 \
+    libcrypto_shim.vendor \
+    libcurl.vendor \
+    libhwbinder.vendor \
+    libjson \
+    libjsoncpp.vendor \
+    libOmxCore:32 \
+    libplatformconfig \
+    libplatformconfig:32 \
+    libprotobuf-cpp-full-3.9.1-vendorcompat \
+    libprotobuf-cpp-lite-3.9.1-vendorcompat \
+    libqti_vndfwk_detect.vendor \
+    librmnetctl \
+    libsqlite.vendor \
+    libstagefright_omx.vendor:32 \
+    libstagefright_xmlparser.vendor:32 \
+    libwpa_client \
+    vendor.egistec.hardware.fingerprint@4.0.vendor \
+    vendor.qti.hardware.bluetooth_audio@2.0.vendor \
+    vendor.qti.hardware.bluetooth_audio@2.0.vendor:32 \
+    vendor.qti.hardware.bluetooth_audio@2.1.vendor \
+    vendor.qti.hardware.bluetooth_audio@2.1.vendor:32 \
+    vendor.qti.hardware.btconfigstore@1.0.vendor \
+    vendor.qti.hardware.btconfigstore@1.0.vendor:32 \
+    vendor.qti.hardware.btconfigstore@2.0.vendor \
+    vendor.qti.hardware.btconfigstore@2.0.vendor:32 \
+    vendor.qti.hardware.capabilityconfigstore@1.0.vendor \
+    vendor.qti.hardware.display.mapper@1.1.vendor \
+    vendor.semc.hardware.charger@1.0.vendor \
+    vendor.semc.hardware.display@2.0.vendor \
+    vendor.semc.hardware.display@2.1.vendor \
+    vendor.semc.hardware.display@2.2.vendor
 
 # Init
 PRODUCT_PACKAGES += \
@@ -241,10 +317,6 @@ PRODUCT_COPY_FILES += \
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
-
-# LiveDisplay
-PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.1-service.sony
 
 # Media
 PRODUCT_COPY_FILES += \

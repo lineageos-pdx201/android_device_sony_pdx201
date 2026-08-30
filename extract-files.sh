@@ -71,9 +71,17 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sed -i "s/IGNORED_IRQ=19,22,39$/&,218,209/" "${2}"
             ;;
+        vendor/bin/hw/vendor.semc.hardware.secd@1.0-service)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed 'libcrypto.so' 'libcrypto-v33.so' "${2}"
+            ;;
         vendor/lib64/mediadrm/libwvdrmengine.so|vendor/lib64/libwvhidl.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --add-needed 'libcrypto_shim.so' "${2}"
+            ;;
+        vendor/lib64/libdpps.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed 'libtinyxml2.so' 'libtinyxml2-v34.so' "${2}"
             ;;
         *)
             return 1

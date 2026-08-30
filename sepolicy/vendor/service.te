@@ -1,2 +1,2 @@
 # TA
-type hal_miscta_service, vendor_service, service_manager_type;
+type hal_miscta_service, hal_service_type, service_manager_type;
